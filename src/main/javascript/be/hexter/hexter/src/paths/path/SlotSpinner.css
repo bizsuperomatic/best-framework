@@ -1,0 +1,47 @@
+.slot-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.slot-machine {
+  background: #1a1a2e;
+  border: 4px solid #e94560;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.reel-frame {
+  display: flex;
+  gap: 12px;
+  background: #0f3460;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.reel {
+  width: 60px;
+  height: 60px;
+  background: #ffffff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  overflow: hidden;
+  transition: transform 0.1s ease;
+}
+
+/* Motion blur simulation while active */
+.slot-container.spinning .reel .symbol {
+  filter: blur(2px);
+  animation: reelBounce 0.1s infinite linear;
+}
+
+@keyframes reelBounce {
+  0% { transform: translateY(-5px); }
+  50% { transform: translateY(5px); }
+  100% { transform: translateY(-5px); }
+}
