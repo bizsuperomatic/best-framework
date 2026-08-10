@@ -11,6 +11,8 @@ const mapStateToProps = ({ state }) => ({
 
 const mapDispatchToProps = () => ({});
 
+const featureArt = "/rsc/3y8g7hbcxwpurnd5.jpg";
+
 function LandingPage({ csrfToken, fingerprint, authenticationToken }) {
   useCheckAuthenticationToken(csrfToken, fingerprint, authenticationToken);
 
@@ -18,18 +20,12 @@ function LandingPage({ csrfToken, fingerprint, authenticationToken }) {
     <div className="casino-shell">
       <header className="casino-topbar">
         <div className="brand-block">
-          <span className="brand-mark">H</span>
+          <img className="brand-mark" src="/rsc/85zrusg76a2mbhef.jpg" alt="Hexter brand" />
           <div>
             <div className="brand-name">Hexter</div>
-            <small>Casino lounge</small>
+            <small>Live demo</small>
           </div>
         </div>
-
-        <nav className="casino-nav">
-          <span>Top games</span>
-          <span>Bonuses</span>
-          <span>VIP</span>
-        </nav>
 
         <div className="demo-credentials">
           <span>Demo login</span>
@@ -39,60 +35,41 @@ function LandingPage({ csrfToken, fingerprint, authenticationToken }) {
 
       <main className="casino-hero">
         <section className="hero-copy">
-          <div className="feature-pill">🚀 Neon jackpot</div>
-          <h1>Spin for gold and chase the big win.</h1>
+          <div className="feature-pill">Static demo assets</div>
+          <h1>Hexter game lobby</h1>
           <p>
-            A polished casino-style slot experience inspired by premium gambling
-            dashboards, built with a 3x3 gaming board and multiple slot themes.
+            This build now uses the live demo graphics copied into the app static resources,
+            replacing the earlier mock casino treatment with a cleaner asset-backed landing view.
           </p>
 
           <div className="action-row">
             <Link className="hero-button primary" to="/slot">
-              Play now
+              Open slot
             </Link>
             <Link className="hero-button secondary" to="/login">
-              Demo login
+              Sign in
             </Link>
           </div>
 
           <div className="stat-grid">
             <div>
+              <strong>1</strong>
+              <span>Demo source</span>
+            </div>
+            <div>
               <strong>24/7</strong>
-              <span>Live room</span>
+              <span>Game access</span>
             </div>
             <div>
-              <strong>3x3</strong>
-              <span>Lucky board</span>
-            </div>
-            <div>
-              <strong>5+</strong>
-              <span>Game modes</span>
+              <strong>static</strong>
+              <span>Assets</span>
             </div>
           </div>
         </section>
 
         <aside className="hero-panel">
-          <div className="panel-header">
-            <span>Lucky draw</span>
-            <span className="online-dot">● online</span>
-          </div>
-
-          <div className="jackpot-box">
-            <small>jackpot</small>
-            <strong>24,580</strong>
-            <span>credits</span>
-          </div>
-
-          <div className="mini-board">
-            <span>💎</span>
-            <span>7</span>
-            <span>⭐</span>
-            <span>💰</span>
-            <span>🎰</span>
-            <span>👑</span>
-            <span>🔥</span>
-            <span>🎉</span>
-            <span>🍒</span>
+          <div className="art-card">
+            <img src={featureArt} alt="Live demo game art" />
           </div>
         </aside>
       </main>
