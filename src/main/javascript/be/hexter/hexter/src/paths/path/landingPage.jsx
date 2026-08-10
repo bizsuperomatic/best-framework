@@ -13,6 +13,15 @@ const mapDispatchToProps = () => ({});
 
 const featureArt = "/rsc/3y8g7hbcxwpurnd5.jpg";
 
+const liveGameButtons = [
+  { id: 15, name: "Always Hot", group: "Gaminator", src: "/rsc/3y8g7hbcxwpurnd5.jpg" },
+  { id: 4, name: "Bananas Go Bahamas", group: "Gaminator", src: "/rsc/85zrusg76a2mbhef.jpg" },
+  { id: 9, name: "Beetle Mania", group: "Gaminator", src: "/rsc/mw4auyqtnzsp7c28.jpg" },
+  { id: 2, name: "Book Of Ra", group: "Gaminator", src: "/rsc/b6v4d5etacnjh3yq.jpg" },
+  { id: 13, name: "Dragon", group: "Gaminator", src: "/rsc/4g8bw2sch37nm6de.jpg" },
+  { id: 18, name: "Lucky Lady", group: "Gaminator", src: "/rsc/f4hsq36k9vwtn5j8.jpg" },
+];
+
 function LandingPage({ csrfToken, fingerprint, authenticationToken }) {
   useCheckAuthenticationToken(csrfToken, fingerprint, authenticationToken);
 
@@ -73,6 +82,31 @@ function LandingPage({ csrfToken, fingerprint, authenticationToken }) {
           </div>
         </aside>
       </main>
+
+      <section className="demo-game-section">
+        <div className="demo-game-header">
+          <div>
+            <span className="feature-pill small">Demo buttons</span>
+            <h2>Featured games</h2>
+          </div>
+          <span className="demo-game-count">{liveGameButtons.length} live assets</span>
+        </div>
+
+        <div className="demo-game-grid">
+          {liveGameButtons.map((game) => (
+            <div key={game.id} className="demo-game-card">
+              <img src={game.src} alt={game.name} className="demo-game-image" />
+              <div className="demo-game-meta">
+                <strong>{game.name}</strong>
+                <small>{game.group}</small>
+              </div>
+              <button type="button" className="demo-game-button">
+                Play
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
