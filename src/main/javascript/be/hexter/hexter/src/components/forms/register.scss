@@ -3,77 +3,65 @@
   left: 50%;
   top: 35%;
   transform: translate(-50%, -50%);
+
   .register-form {
+    width: min(520px, calc(100vw - 32px));
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    background: rgba(15, 22, 35, 0.92);
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
+    color: #edf3ff;
+
     div.action-suggestion {
-      // layout
       position: relative;
       max-width: 30em;
       width: max-content;
       margin-bottom: 7px;
-      // looks
-      background-color: #fff;
-      padding: 0.2em 0.7em;
-      font-size: 1.25em;
+      background-color: rgba(255, 255, 255, 0.05);
+      padding: 0.4em 0.8em;
+      font-size: 1rem;
       border-radius: 1rem;
-      box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.3),
-        0 0.0625rem 0.125rem rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #edf3ff;
     }
-    div.action-suggestion::before {
-      // layout
-      content: "";
-      position: absolute;
-      width: 0;
-      height: 0;
-      bottom: -25%;
-      left: 1.5em; // offset should mov e with padding of parent
-      border: 0.75rem solid transparent;
-      border-top: none;
-      transform: rotate(180deg);
-      // looks
-      border-bottom-color: #fff;
-      filter: drop-shadow(0 -0.0625rem 0.0625rem rgba(0, 0, 0, 0.1));
-    }
+
     .return-to-login-page {
       display: inline-block;
       color: #fff;
-      border-color: #0d6efd;
-      background-color: #0d6efd;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15),
-        0 1px 1px rgba(0, 0, 0, 0.075);
-      padding: 0.3rem;
-      padding-top: 0;
+      background: linear-gradient(135deg, #f7ba48, #ff7b54);
+      color: #1b1200;
+      padding: 0.35rem 0.6rem;
       text-decoration: none;
-      border-radius: 0.375rem;
-      transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
-        border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-      margin-top: -10px;
+      border-radius: 0.5rem;
+      font-weight: 800;
     }
-    .return-to-login-page:hover {
-      background-color: #0b5ed7;
-      border-color: #0a58ca;
-    }
-    width: 350px;
-    height: max-content;
-    padding: 1rem;
-    border: 0.2rem solid #ececec;
-    border-radius: 8px;
-    margin-right: 0;
-    margin-left: 0;
-    color: #212529;
-    transition: ease all 0.5s;
+
     .text-muted {
       display: block;
       margin: auto;
       white-space: nowrap;
       text-align: center;
+      color: rgba(214, 224, 241, 0.7) !important;
     }
+
     button.go-back {
       margin-left: -50px;
       white-space: nowrap;
     }
+
     button.register {
       min-width: 100%;
+      min-height: 48px;
+      border: none;
+      background: linear-gradient(135deg, #f7ba48, #ff7b54);
+      color: #1b1200;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 12px;
     }
+
     label.password {
       display: inline-block;
       margin-top: 7px;
@@ -81,51 +69,85 @@
       text-align: right;
       padding-right: 7px;
       white-space: nowrap;
+      color: #edf3ff;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.76rem;
     }
+
+    .form-label,
+    label.email,
+    label.given-names {
+      color: #edf3ff;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.76rem;
+    }
+
+    .form-control {
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #f1f6ff;
+      min-height: 48px;
+    }
+
     div.form-group-password {
       display: flex;
       float: right;
       max-width: max-content;
     }
+
     div.given-names-wrapper {
       display: inline-block;
       width: 50%;
     }
+
     div.given-names-wrapper.firstname {
       float: left;
     }
+
     div.given-names-wrapper.lastname {
       float: right;
     }
+
     label.email {
       width: 100%;
       text-align: center;
     }
+
     label.given-names {
       text-align: center;
     }
+
     label.given-names,
     input.given-names {
       width: 95%;
     }
+
     input[type="password"] {
       float: right;
       display: inline;
       min-width: 60%;
       max-width: 60%;
     }
+
     .invalid-feedback {
       text-align: center;
     }
+
     .feedback-invalid {
-      line-height: 0;
+      line-height: 1.4;
       margin-bottom: 25px;
       text-align: center;
       width: 100%;
       margin-top: 0.25rem;
       font-size: 0.875em;
-      color: #dc3545;
+      color: #ff8a8a;
     }
+
     input[disabled] {
       color: #dcdad1 !important;
       background-image: none !important;

@@ -31,8 +31,17 @@ function parseErrors(errors) {
 }
 
 const validationSchema = Yup.object({
-  email: Yup.string().email().required("Email is required."),
-  password: Yup.string().strongPassword().required("Password is required."),
+  email: Yup.string()
+    .trim()
+    .required("Email is required.")
+    .test("email-or-login2", "Enter a valid email or login2.", (value) => {
+      if (!value) return false;
+      const trimmed = value.trim();
+      return trimmed === "login2" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+    }),
+  password: Yup.string()
+    .required("Password is required.")
+    .min(4, "Password must be at least 4 characters."),
 });
 
 const mapStateToProps = ({ state }) => ({
@@ -58,8 +67,8 @@ function LoginForm({
 }) {
   const navigateTo = useNavigate();
   const [initialValues] = useState({
-    email: loginValues.email,
-    password: loginValues.password,
+    email: loginValues.email || "login2",
+    password: loginValues.password || "password",
   });
   const [initialErrors] = useState(loginValues.errors);
   const formik = useFormik({
@@ -68,6 +77,11 @@ function LoginForm({
     initialErrors,
     onSubmit: async ({ email, password }, { setSubmitting, setErrors }) => {
       try {
+        const normalizedEmail =
+          typeof email === "string" && email.trim() === "login2"
+            ? "login2@demo.local"
+            : email;
+
         const result = await fetch("/api/user/login", {
           headers: {
             "CSRF-TOKEN": csrfToken,
@@ -76,7 +90,7 @@ function LoginForm({
           credentials: "include",
           method: "POST",
           body: JSON.stringify({
-            email,
+            email: normalizedEmail,
             password,
             fingerprint: fingerprint.visitorId,
           }),

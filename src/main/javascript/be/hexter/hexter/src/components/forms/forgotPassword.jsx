@@ -4,7 +4,7 @@ import httpStatus from "http-status";
 import { connect } from "react-redux";
 import Form from "react-bootstrap/Form";
 import { useFormik } from "formik";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import * as Yup from "yup";
 import updateForgotFormValues from "../../store/actions/form/forgot";
 import { goBack } from "redux-first-routing";
@@ -76,7 +76,6 @@ function ForgotPassword({
   forgotValues,
   updateForgotFormValues,
 }) {
-  const navigateTo = useNavigate();
   const [initialValues] = useState({
     email: forgotValues.email,
   });
@@ -109,7 +108,7 @@ function ForgotPassword({
             email,
           }),
         });
-        const { status, responseType, errors, body } = await result.json();
+        const { status, responseType, errors } = await result.json();
         if (responseType === "ERROR") {
           switch (httpStatus[status]) {
             default:
@@ -123,7 +122,6 @@ function ForgotPassword({
         if (responseType === "SUCCESS") {
           setSuccessfullySubmitted(true);
         }
-        console.log(responseType);
       } catch (e) {
       } finally {
         setSubmitting(false);
@@ -150,7 +148,7 @@ function ForgotPassword({
             password: repassword,
           }),
         });
-        const { status, responseType, errors, body } = await result.json();
+        const { status, responseType, errors } = await result.json();
         if (responseType === "ERROR") {
           switch (httpStatus[status]) {
             default:

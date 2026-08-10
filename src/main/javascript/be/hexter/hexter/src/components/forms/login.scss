@@ -1,48 +1,88 @@
 .login-form {
-  height: max-content;
-  padding: 1rem;
-  border: 0.2rem solid #ececec;
-  border-radius: 8px;
-  margin-right: 0;
-  margin-left: 0;
-  color: #212529;
-  transition: ease all 0.5s;
+  width: min(440px, calc(100vw - 32px));
+  padding: 2rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background: rgba(15, 22, 35, 0.92);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
+  color: #edf3ff;
   position: absolute;
   left: 50%;
   top: 35%;
   transform: translate(-50%, -50%);
+
+  .form-label {
+    color: #edf3ff;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.76rem;
+  }
+
+  .form-control {
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #f1f6ff;
+    min-height: 48px;
+  }
+
+  .form-control::placeholder {
+    color: rgba(234, 240, 255, 0.46);
+  }
+
   .text-muted {
     display: block;
     margin: auto;
     white-space: nowrap;
     text-align: center;
+    color: rgba(214, 224, 241, 0.7) !important;
   }
+
   button.login {
     min-width: 100%;
+    min-height: 48px;
+    border: none;
+    background: linear-gradient(135deg, #f7ba48, #ff7b54);
+    color: #1b1200;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 12px;
   }
+
   button.register {
-    margin-top: 7px;
+    margin-top: 10px;
     width: 120px;
     float: right;
+    border-radius: 12px;
+    background: rgba(140, 153, 255, 0.12);
+    border: 1px solid rgba(155, 166, 255, 0.28);
+    color: #edf3ff;
   }
+
   a.forgot-password {
     max-width: max-content;
     display: inline-block;
     margin-top: 15px;
-    margin-right: 0px;
+    color: #aed7ff;
+    text-decoration: none;
   }
+
   .invalid-feedback {
     text-align: center;
   }
+
   .feedback-invalid {
-    line-height: 1;
+    line-height: 1.4;
     margin-bottom: 25px;
     text-align: center;
     width: 100%;
     margin-top: 0.25rem;
     font-size: 0.875em;
-    color: #dc3545;
+    color: #ff8a8a;
   }
+
   label.email,
   label.password {
     width: 100%;
