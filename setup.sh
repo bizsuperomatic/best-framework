@@ -426,7 +426,7 @@ main() {
     MYSQL_OK=false
     
     if command_exists java; then
-        JAVA_VERSION=$(java -version 2>&1 | grep -oP 'version "\K[^"]*')
+        JAVA_VERSION=$(java -version 2>&1 | sed -n 's/.*version "\(.*\)".*/\1/p' | head -n 1)
         print_success "Java found: $JAVA_VERSION"
         JAVA_OK=true
     else
@@ -446,6 +446,11 @@ main() {
         NODE_OK=true
     else
         print_info "Node.js not found"
+    fi
+
+    if ! command_exists npm; then
+        print_info "npm not found"
+        NODE_OK=false
     fi
     
     if command_exists mysql; then
@@ -596,7 +601,7 @@ main() {
     
     if [ -d "$FRONTEND_DIR" ]; then
         cd "$FRONTEND_DIR"
-        if npm install > /dev/null 2>&1; then
+        if npm install; then
             print_success "Frontend dependencies installed"
         else
             print_error "Frontend setup failed"

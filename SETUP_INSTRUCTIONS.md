@@ -44,9 +44,9 @@ This is a comprehensive, fully-featured setup script that:
 **Usage:**
 
 ```bash
-./setup.sh                    # Interactive with prompts
-./setup.sh --auto             # Automatic installation (no prompts)
-./setup.sh --skip-db          # Skip database setup
+./setup.sh                    # Interactive setup
+./setup.sh --auto --skip-db   # Non-interactive setup, without optional MySQL
+./setup.sh --skip-db          # Interactive setup without MySQL
 ./setup.sh --help             # Show detailed help
 ```
 
@@ -85,7 +85,7 @@ setup.bat --help              # Show help
 
 ### Node.js
 
-- **Node.js 14+** and **npm 6+** (required)
+- **Node.js 18+** and **npm 8+** (required)
   - Download from [nodejs.org](https://nodejs.org/)
 
 ### Database
@@ -122,16 +122,17 @@ setup.bat --help              # Show help
 #### Linux/macOS
 
 ```bash
-./setup.sh --auto
+./setup.sh --auto --skip-db
 ```
 
 This will:
 
 1. Automatically detect your system
-2. Install any missing Java, Maven, Node.js
-3. Install MySQL (if needed)
-4. Build the entire project
-5. Install all dependencies
+2. Install missing Java, Maven, or Node.js prerequisites
+3. Build the backend
+4. Install frontend dependencies
+
+MySQL is optional and skipped by this command. Use `./setup.sh --auto` only if you also want the script to configure the optional database.
 
 #### Windows (Native)
 
@@ -327,6 +328,10 @@ npm start
 
 The frontend will be available at: `http://localhost:3000`
 
+The authenticated landing page connects to the backend-rendered game over Socket.IO. The game socket runs on port `9092` alongside the REST API on port `8080`; the browser only draws server-provided frames and forwards pointer events. No separate game process is needed.
+
+For deployment, set `GAME_SOCKET_PORT` on the backend to change the socket port. Optionally set `GAME_SOCKET_ALLOWED_ORIGIN` to the exact frontend origin. If the socket server uses another address, set `REACT_APP_GAME_SOCKET_URL` when building the frontend to its namespace URL (for example, `https://games.example.com/game`).
+
 ### Run Tests
 
 ```bash
@@ -337,9 +342,11 @@ mvn test
 cd src/main/javascript/be/hexter/hexter
 npm test
 
-# E2E tests with Cypress
-npm run cypress:open
+# Open E2E tests with Cypress
+npm run test:e2e:open
 ```
+
+Install the frontend dependencies (including Cypress) with `npm install` before running frontend tests.
 
 ## Troubleshooting
 

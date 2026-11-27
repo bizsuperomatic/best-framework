@@ -20,7 +20,9 @@
 		<npm.version>10.2.3</npm.version>
 		<frontend.dir>${basedir}/src/main/javascript/be/hexter/hexter</frontend.dir>
 		<h2.version>2.1.214</h2.version>
-		<lombok.version>1.18.30</lombok.version>
+		<lombok.version>1.18.42</lombok.version>
+		<netty-socketio.version>2.0.13</netty-socketio.version>
+		<netty.version>4.1.115.Final</netty.version>
 		<json.version>20240303</json.version>
 		<ip2location.version>8.9.1</ip2location.version>
 		<spring.version>5.3.31</spring.version>
@@ -154,6 +156,11 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>com.corundumstudio.socketio</groupId>
+			<artifactId>netty-socketio</artifactId>
+			<version>${netty-socketio.version}</version>
+		</dependency>
 
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -247,6 +254,19 @@
 
 	<build>
 		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>

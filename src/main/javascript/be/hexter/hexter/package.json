@@ -24,20 +24,27 @@
     "redux-first-routing": "^0.3.0",
     "redux-thunk": "^2.4.1",
     "sass": "^1.54.5",
+    "socket.io-client": "^4.8.4",
     "web-vitals": "^2.1.4",
     "yup": "^0.32.11"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "2&>0",
-    ".test": "react-scripts test",
-    ".test:e2e": "cypress run --e2e",
-    ".test:e2e:open": "cypress open --e2e",
-    ".test:component": "cypress run --component",
-    ".test:component:open": "cypress open --component",
-    ".test:all": "npm run test && npm run test:e2e",
+    "test": "react-scripts test",
+    "test:watch": "react-scripts test",
+    "test:coverage": "react-scripts test --coverage --watchAll=false",
+    "test:e2e": "cypress run --e2e",
+    "test:e2e:open": "cypress open --e2e",
+    "test:component": "cypress run --component",
+    "test:component:open": "cypress open --component",
+    "cypress:run": "cypress run --e2e",
+    "cypress:open": "cypress open --e2e",
+    "test:all": "npm test -- --watchAll=false && npm run test:e2e",
     "eject": "react-scripts eject"
+  },
+  "devDependencies": {
+    "cypress": "^13.17.0"
   },
   "eslintConfig": {
     "extends": [

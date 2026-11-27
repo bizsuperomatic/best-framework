@@ -1,0 +1,18 @@
+.game-canvas-wrapper {
+  width: min(100%, 960px);
+  margin: 0 auto;
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  touch-action: none;
+}
+
+.game-connection-status {
+  display: block;
+  min-height: 1.5em;
+  text-align: center;
+}

@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import App from "./App";
 
-test("renders landing page text", () => {
+test("renders the login form", () => {
   render(<App />);
-  const linkElement = screen.getByText(/landing page/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByLabelText(/email address/i)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /login/i })).toBeInTheDocument();
 });

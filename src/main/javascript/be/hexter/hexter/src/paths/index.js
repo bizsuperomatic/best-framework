@@ -6,7 +6,6 @@ import LoginPage from "./path/loginPage";
 import RegisterPage from "./path/registerPage";
 import Redirect from "../components/redirect";
 import ForgotPasswordPage from "../paths/path/forgotPasswordPage";
-import SlotPage from "./path/slotPage";
 
 const mapStateToProps = ({ state }) => ({
   authenticationToken: state.cookie["authentication-token"],
@@ -19,7 +18,6 @@ function Paths({ authenticationToken }) {
         {authenticationToken && (
           <>
             <Route path="/" exact element={<LandingPage />} />
-            <Route path="/slot" exact element={<SlotPage />} />
             <Route path="/:name" exact element={<Redirect path="/" />} />
           </>
         )}

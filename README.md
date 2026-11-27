@@ -4,29 +4,6 @@ A full-stack JavaEE implementation of user authentication with registration, log
 
 **Project Scope:** A competitor to mainstream social media platforms with a focus on secure user authentication and data management.
 
-### Asset source
-
-The graphics used for the UI were downloaded from the live demo site using the authenticated terminal flow below:
-
-```bash
-# 1) Open the demo home page and keep the session cookie
-curl -L -A 'Mozilla/5.0' -c cookies.txt \
-  'https://demo.superomatic.biz/' -o landing.html
-
-# 2) Log in as the demo user and fetch the authenticated game page
-curl -L -A 'Mozilla/5.0' -b cookies.txt -c cookies.txt \
-  --data 'login=login2&password=password' \
-  'https://demo.superomatic.biz/login_form.php' -o index.php
-
-# 3) Download the live art assets referenced by the page and copy them into the app static folder
-mkdir -p src/main/resources/static/rsc
-# then fetch the .jpg/.png assets and place them under src/main/resources/static/rsc/
-```
-
-Primary source URL:
-
-- https://demo.superomatic.biz
-
 ---
 
 ## 📋 Table of Contents
@@ -503,6 +480,10 @@ npm start
 ```
 
 The frontend will be available at: **http://localhost:3000**
+
+The authenticated landing page connects to the backend-rendered game over Socket.IO. The backend starts its game socket on port `9092` alongside the REST API on port `8080`; the browser only draws server-provided PNG frames and forwards pointer events. No separate game frontend server is required.
+
+For deployments, configure `GAME_SOCKET_PORT` on the backend if port `9092` is unavailable. Set `GAME_SOCKET_ALLOWED_ORIGIN` to the exact frontend origin when restricting cross-origin access. If the socket server is hosted at a different address, set `REACT_APP_GAME_SOCKET_URL` at frontend build time to its Socket.IO namespace URL (for example, `https://games.example.com/game`).
 
 ### Option 2: Production Build (JAR)
 
