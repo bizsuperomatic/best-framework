@@ -483,6 +483,8 @@ The frontend will be available at: **http://localhost:3000**
 
 The authenticated landing page connects to the backend-rendered game over Socket.IO. The backend starts its game socket on port `9092` alongside the REST API on port `8080`; the browser only draws server-provided PNG frames and forwards pointer events. No separate game frontend server is required.
 
+During frontend development, Socket.IO requests are proxied through the React dev server to `localhost:9092`, while the existing `package.json` proxy continues forwarding API requests to port `8080`. For a frontend served by Spring in GitHub Codespaces, the socket URL uses the forwarded `-9092.app.github.dev` hostname; ensure port `9092` is forwarded. In other production deployments, expose the game socket or configure `REACT_APP_GAME_SOCKET_URL` as described below.
+
 For deployments, configure `GAME_SOCKET_PORT` on the backend if port `9092` is unavailable. Set `GAME_SOCKET_ALLOWED_ORIGIN` to the exact frontend origin when restricting cross-origin access. If the socket server is hosted at a different address, set `REACT_APP_GAME_SOCKET_URL` at frontend build time to its Socket.IO namespace URL (for example, `https://games.example.com/game`).
 
 ### Option 2: Production Build (JAR)

@@ -5,13 +5,23 @@ import "./GameCanvas.scss";
 const CANVAS_WIDTH = 960;
 const CANVAS_HEIGHT = 540;
 
-function getGameSocketUrl() {
+export function getGameSocketUrl(location = window.location) {
   if (process.env.REACT_APP_GAME_SOCKET_URL) {
     return process.env.REACT_APP_GAME_SOCKET_URL;
   }
-  const protocol = window.location.protocol === "https:" ? "https:" : "http:";
+  if (process.env.NODE_ENV === "development") {
+    return `${location.origin}/game`;
+  }
+  const protocol = location.protocol === "https:" ? "https:" : "http:";
   const port = process.env.REACT_APP_GAME_SOCKET_PORT || "9092";
-  return `${protocol}//${window.location.hostname}:${port}/game`;
+  const codespacesHostname = location.hostname.replace(
+    /-\d+\.app\.github\.dev$/,
+    `-${port}.app.github.dev`
+  );
+  if (codespacesHostname !== location.hostname) {
+    return `${protocol}//${codespacesHostname}/game`;
+  }
+  return `${protocol}//${location.hostname}:${port}/game`;
 }
 
 function GameCanvas({ fingerprint, authenticationToken }) {
@@ -27,7 +37,10 @@ function GameCanvas({ fingerprint, authenticationToken }) {
     }
 
     let active = true;
-    const socket = io(getGameSocketUrl(), {
+    const socketUrl = getGameSocketUrl();
+    const socketOrigin = new URL(socketUrl, window.location.origin);
+    const socket = io(socketUrl, {
+      withCredentials: socketOrigin.hostname.endsWith(".app.github.dev"),
       auth: {
         fingerprint: visitorId,
         authenticationToken,
