@@ -2,6 +2,7 @@ package be.hexter.hexter.configuration.game;
 
 import java.util.Map;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.SmartLifecycle;
@@ -9,7 +10,9 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import com.corundumstudio.socketio.AuthTokenResult;
+import com.corundumstudio.socketio.AuthorizationResult;
 import com.corundumstudio.socketio.Configuration;
+import com.corundumstudio.socketio.HandshakeData;
 import com.corundumstudio.socketio.SocketIONamespace;
 import com.corundumstudio.socketio.SocketIOServer;
 
@@ -34,9 +37,18 @@ public class GameSocketLifecycle implements SmartLifecycle {
         configuration.setPort(port);
         configuration.setMaxFramePayloadLength(1024 * 1024);
         configuration.setMaxHttpContentLength(1024 * 1024);
+        configuration.setEnableCors(true);
+        configuration.setAllowHeaders("Authorization,Content-Type");
         if (allowedOrigin != null && !allowedOrigin.isBlank()) {
-            configuration.setOrigin(allowedOrigin);
+            String[] origins = allowedOrigin.split(",");
+            if (origins.length == 1) {
+                configuration.setOrigin(stripTrailingSlash(origins[0].trim()));
+            }
         }
+        configuration.setAuthorizationListener(handshake ->
+                isOriginAllowed(handshake, allowedOrigin)
+                        ? AuthorizationResult.SUCCESSFUL_AUTHORIZATION
+                        : AuthorizationResult.FAILED_AUTHORIZATION);
 
         server = new SocketIOServer(configuration);
         SocketIONamespace gameNamespace = server.addNamespace("/game");
@@ -75,6 +87,46 @@ public class GameSocketLifecycle implements SmartLifecycle {
         return authenticationTokenService.validateAuthenticationToken(providedToken)
                 ? AuthTokenResult.AuthTokenResultSuccess
                 : new AuthTokenResult(false, "Invalid authentication token.");
+    }
+
+    private static boolean isOriginAllowed(HandshakeData handshake, String allowedOrigin) {
+        if (allowedOrigin == null || allowedOrigin.isBlank()) {
+            return true;
+        }
+
+        String origin = handshake.getHttpHeaders().get("origin");
+        if (origin == null || origin.isBlank() || "null".equalsIgnoreCase(origin)) {
+            return true;
+        }
+
+        String normalizedOrigin = stripTrailingSlash(origin);
+        for (String configuredOrigin : allowedOrigin.split(",")) {
+            String pattern = stripTrailingSlash(configuredOrigin.trim());
+            if ("*".equals(pattern) || normalizedOrigin.equalsIgnoreCase(pattern)) {
+                return true;
+            }
+            if (pattern.contains("*") && globMatches(pattern, normalizedOrigin)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static String stripTrailingSlash(String value) {
+        return value.endsWith("/") ? value.substring(0, value.length() - 1) : value;
+    }
+
+    private static boolean globMatches(String pattern, String value) {
+        String[] segments = pattern.split("\\*", -1);
+        StringBuilder expression = new StringBuilder("^");
+        for (int index = 0; index < segments.length; index++) {
+            expression.append(Pattern.quote(segments[index]));
+            if (index < segments.length - 1) {
+                expression.append(".*");
+            }
+        }
+        expression.append("$");
+        return value.matches(expression.toString());
     }
 
     @Override
